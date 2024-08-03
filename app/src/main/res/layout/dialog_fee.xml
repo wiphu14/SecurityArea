@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    tools:context=".MainActivity">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ข้อมูล"
+            android:background="@color/colorPrimaryDark"
+            android:textAlignment="center"
+            android:textColor="@android:color/white"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:textStyle="bold" />
+        <TextView
+            android:textSize="20sp"
+            android:id="@+id/txvLicense"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="3dp"
+            android:text="ทะเบียน: " />
+
+        <TextView
+            android:id="@+id/txvProvince"
+            android:textSize="20sp"
+            android:padding="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="จังหวัด: " />
+        <TextView
+            android:id="@+id/txvInDateTime"
+            android:textSize="20sp"
+            android:padding="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="เวลาเข้า:" />
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/txvOutDateTime"
+            android:textSize="20sp"
+            android:padding="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="เวลาออก:" />
+
+        <TextView
+            android:id="@+id/txvIdCard"
+            android:textSize="20sp"
+            android:padding="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="เลขบัตร:" />
+
+        <TextView
+            android:id="@+id/txvWork"
+            android:textSize="20sp"
+            android:padding="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ติดต่อ:" />
+
+        <TextView
+            android:id="@+id/txvRemark"
+            android:textSize="20sp"
+            android:padding="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="หมายเหตุ:" />
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/txvSumHours"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="สรุปเวลาจอด: " />
+
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/txvMoneys"
+            android:textSize="30sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ค่าบริการ : " />
+
+        <LinearLayout
+            android:visibility="gone"
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:id="@+id/btnStamp"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="รับเงิน" />
+
+
+
+            <LinearLayout
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <Button
+                    android:id="@+id/btnStamp1"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:text="@string/one_hour" />
+
+                <Button
+                    android:id="@+id/btnStamp2"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:text="@string/two_hour" />
+
+                <Button
+                    android:id="@+id/btnStamp3"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:text="@string/three_hour" />
+
+                <Button
+                    android:id="@+id/btnStamp4"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:text="@string/four_hour" />
+                <Button
+                    android:id="@+id/btnStampAll"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:text="@string/free_hour" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:visibility="gone"
+                android:id="@+id/btnAccept"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="รับเงิน" />
+            <Button
+                android:id="@+id/btnNotAccept"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ยันยัน" />
+            <Button
+                android:visibility="gone"
+                android:id="@+id/btnSkipMoney"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ไม่เก็บเงิน,เปิดไม้กั้น" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

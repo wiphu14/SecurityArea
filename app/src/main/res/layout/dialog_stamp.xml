@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    tools:context=".MainActivity">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ค่าบริการจอดรถ"
+            android:background="@color/colorPrimaryDark"
+            android:textAlignment="center"
+            android:textColor="@android:color/white"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:textStyle="bold" />
+        <TextView
+            android:textSize="20sp"
+            android:id="@+id/txvLicense"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ทะเบียน: กจข-1121" />
+
+        <TextView
+            android:id="@+id/txvProvince"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="จังหวัด:กรุงเทพฯ" />
+
+        <TextView
+            android:id="@+id/txvInDateTime"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="เวลาเข้าออก:15/01/2019 08:00 - 15/01/2019 09:00" />
+
+        <TextView
+            android:id="@+id/txvSumHours"
+            android:textSize="20sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="สรุปเวลาจอด: 1 ชั่วโมง 0 นาที" />
+
+
+        <TextView
+            android:id="@+id/txvMoneys"
+            android:textSize="30sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ค่าบริการ : 10 บาท" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:id="@+id/btnAccept"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="รับเงิน" />
+            <Button
+                android:id="@+id/btnNotAccept"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ยกเลิก" />
+            <Button
+                android:id="@+id/btnSkipMoney"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ไม่เก็บเงิน,เปิดไม้กั้น" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
