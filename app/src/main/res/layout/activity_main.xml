@@ -240,6 +240,14 @@
                         android:drawSelectorOnTop="true"
                         android:entries="@array/visit_target_home"
                         />
+
+                    <AutoCompleteTextView
+                        android:layout_margin="15dp"
+                        android:id="@+id/actHouseMember"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="ระบุ จุดมาติดต่อ/บ้านเลขที่" />
+
                     <EditText
                         android:id="@+id/edtRemark"
                         android:layout_width="wrap_content"

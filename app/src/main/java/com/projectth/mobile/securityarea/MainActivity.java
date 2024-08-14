@@ -32,6 +32,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -54,6 +55,7 @@ import com.squareup.okhttp.RequestBody;
 import com.squareup.okhttp.Response;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -99,6 +101,8 @@ public class MainActivity extends Activity {
     public String m_current_card_code;
     TextView txvUserStatus,txvLicenseNo;
     EditText edtRemark;
+
+    AutoCompleteTextView actHouseMember;
 
     ImageView imgDriver,imgLicense,imgOther;
     ImageView imageView;
@@ -193,7 +197,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        txvLicenseNo.setText("SWG-VSM : " + App.getInstance().LicenseKey);
+        txvLicenseNo.setText("TSWG-VSM : " + App.getInstance().LicenseKey);
         arrCarIn = new ArrayList<CarInOut>();
         txvUserStatus.setText(App.getInstance().Name + " " + App.getInstance().Surname);
         carInOutAdapter = new CarInOutAdapter(this,arrCarIn);
@@ -216,6 +220,7 @@ public class MainActivity extends Activity {
         imgDriver = (ImageView)findViewById(R.id.imgDriver);
         imgLicense = (ImageView)findViewById(R.id.imgLicense);
         imgOther = (ImageView)findViewById(R.id.imgOther);
+        actHouseMember = (AutoCompleteTextView)findViewById(R.id.actHouseMember);
 
         imgDriver.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -255,19 +260,20 @@ public class MainActivity extends Activity {
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 SaveCarIn saveCarIn = new SaveCarIn();
                 saveCarIn.license_plate = edtLicense.getText().toString();
                 saveCarIn.province = spnProvince.getSelectedItem().toString();
                 saveCarIn.id_card =  edtIDNumber.getText().toString();
                 saveCarIn.reason = spnWorking.getSelectedItem().toString();
                 saveCarIn.remark = edtRemark.getText().toString();
-
+                saveCarIn.house_no = actHouseMember.getText().toString();
                 saveCarIn.execute();
-
             }
         });
 
+        FetchHouseMembersTask f =  new FetchHouseMembersTask();
+        f.business_id = App.getInstance().BusinessId;
+        f.execute();
 
 //        btnIn=(Button)findViewById(R.id.btnSwitchIn);
 //        btnIn.setOnClickListener(new View.OnClickListener() {
@@ -629,9 +635,7 @@ public class MainActivity extends Activity {
 
         // Request discover from BluetoothAdapter
         mBtAdapter.startDiscovery();
-
     }
-
 
     private void ShowMsg(String msg){
         //Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_SHORT).show();
@@ -753,12 +757,7 @@ public class MainActivity extends Activity {
                 }
             }
         };
-
-
-
-
     }
-
 
     private boolean checkData(List<Device> list, Device d) {
         for (Device device : list) {
@@ -775,10 +774,7 @@ public class MainActivity extends Activity {
 
         if(requestCode==1001&resultCode==RESULT_OK){
             App.getInstance().resultQRCode=data.getExtras().getString("QR_CODE");
-
-
             m_current_card_code=App.getInstance().resultQRCode;
-
             for (CarInOut cio: arrCarIn) {
                 if( cio.card_number.trim().equals(m_current_card_code.trim())) {
                     displayDialog(cio);
@@ -797,7 +793,6 @@ public class MainActivity extends Activity {
 
             Bitmap thumbnail = null;
             try {
-
                 BitmapFactory.Options options = new BitmapFactory.Options();
                 options.inPreferredConfig = Bitmap.Config.ARGB_8888;
 
@@ -816,16 +811,13 @@ public class MainActivity extends Activity {
                 //imgDriver.setImageBitmap(Util.scaleDown(thumbnail,400f,false));
 
                 thumbnail = Util.scaleDown(thumbnail,1200f,false);
-
                 ByteArrayOutputStream bytes = new ByteArrayOutputStream();
                 thumbnail.compress(Bitmap.CompressFormat.JPEG, 90, bytes);
-
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss");
                 String currentDateandTime = sdf.format(new Date());
 
                 File destination = null;
                 FileOutputStream fo = null;
-
                 ////////// case p //////////////
                 if(requestCode==1) {
                     destinationDriver = new File(mDriverPhotoPath);
@@ -837,29 +829,19 @@ public class MainActivity extends Activity {
                     destinationOther = new File(mOtherPhotoPath);
                     destination = destinationOther;
                 }
-
                 //destination = new File(Environment.getExternalStorageDirectory(),"document_" + currentDateandTime + ".jpg");
-
                 //destination = new File(Environment.getExternalStorageDirectory(),"document_" + currentDateandTime + ".jpg");
-
                 //destination = new File(Environment.getExternalStorageDirectory(),"document_" + currentDateandTime + ".jpg");
-
                 fo = new FileOutputStream(destination);
                 fo.write(bytes.toByteArray());
                 fo.close();
-
-
-
 //                SaveDriverPic up = new SaveDriverPic();
 //
 //                up.sourceImageFile = destination.getAbsolutePath();
 //                up.execute();
-
-
             } catch (IOException e) {
                 e.printStackTrace();
             }
-
         }
     }
 
@@ -935,7 +917,6 @@ public class MainActivity extends Activity {
                 dialog.dismiss();
                 //Toast.makeText(MainActivity.this,"บันทึกไม่เก็บเงิน และเปิดไม้กั้น",Toast.LENGTH_SHORT).show();
 
-
                 DoCarOut og=new DoCarOut();
                 og.card_code=m_current_card_code;
                 og.execute();
@@ -1006,9 +987,6 @@ public class MainActivity extends Activity {
      */
     private class CarOutInfo extends AsyncTask<Void, Void, String> {
         String postUrl;
-
-
-
         @Override
         protected void onPreExecute() {
             // Create Show ProgressBar
@@ -1066,7 +1044,6 @@ public class MainActivity extends Activity {
                         carInOut.gate_out=jobj.getString("gate_out") ;
                         carInOut.user_out=jobj.getString("user_out") ;
                         carInOut.time_out=jobj.getString("time_out") ;
-
                         carInOut.id_card = jobj.getString("id_card") ;
                         carInOut.remark = jobj.getString("remark") ;
                         carInOut.reason = jobj.getString("reason") ;
@@ -1108,14 +1085,10 @@ public class MainActivity extends Activity {
      */
     private class OpenGate extends AsyncTask<Void, Void, String> {
         String postUrl;
-
         public String card_code;
-
 
         @Override
         protected void onPreExecute() {
-            // Create Show ProgressBar
-
             postUrl  = App.getInstance().SERVER_URI + "welcome/assigngateout";
         }
 
@@ -1168,37 +1141,25 @@ public class MainActivity extends Activity {
                                             x.execute();
                                         }
                                     })
-
                             .show();
-
                 }else{
-
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle(getResources().getString(R.string.warnning_info))
                             .setMessage(getResources().getString(R.string.network_process_err))
                             .setNeutralButton(getResources().getString(R.string.close),
                                     new DialogInterface.OnClickListener() {
-
                                         @Override
-                                        public void onClick(DialogInterface dialog,
-                                                            int which) {
+                                        public void onClick(DialogInterface dialog, int which) {
                                             dialog.dismiss();
-
                                         }
                                     })
-
                             .show();
-
                 }
-
             } catch (Exception e) {
                 e.printStackTrace();
             }
-
         }
-
         OkHttpClient client = new OkHttpClient();
-
     } // .End OpenGate
 
     /**
@@ -1273,7 +1234,6 @@ public class MainActivity extends Activity {
 //                            .show();
 
                 }else{
-
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle("แจ้งเตือน")
                             .setMessage("ไม่สามารถทำรายการได้")
@@ -1286,15 +1246,11 @@ public class MainActivity extends Activity {
                                             dialog.dismiss();
                                         }
                                     })
-
                             .show();
-
                 }
-
             } catch (Exception e) {
                 e.printStackTrace();
             }
-
         }
 
         OkHttpClient client = new OkHttpClient();
@@ -1320,7 +1276,6 @@ public class MainActivity extends Activity {
 
             // Lookup view for data population
             TextView txvTitle = (TextView) convertView.findViewById(R.id.txv);
-
 
             // Populate the data into the template view using the data object
             txvTitle.setText(item.card_number +" - " +item.time_in.split("-")[2].split(" ")[0] + "/" + item.time_in.split("-")[1] + "/" + ( Integer.parseInt(item.time_in.split("-")[0]) + 543 ));
@@ -1407,7 +1362,6 @@ public class MainActivity extends Activity {
             } catch (Exception ex) {
                 Log.e("xxxxx",ex.getMessage());
                 // Error occurred while creating the File
-
             }
         }
     }// End
@@ -1497,7 +1451,6 @@ public class MainActivity extends Activity {
                     .post(requestBody)
                     .build();
 
-
             Response response = null;
             try {
                 response = client.newCall(request).execute();
@@ -1520,10 +1473,6 @@ public class MainActivity extends Activity {
                 pd.dismiss();
                 pd = null;
             }
-
-            Log.i("result",result);
-
-
         }
     } // .End P_PicUpload
 
@@ -1533,12 +1482,12 @@ public class MainActivity extends Activity {
      */
     private class SaveCarIn extends AsyncTask<Void, Void, String> {
         String postUrl;
-        String license_plate = "",province="",id_card="",reason="",remark="";
+        String license_plate = "",province="",id_card="",reason="",remark="",house_no="";
 
         @Override
         protected void onPreExecute() {
             // Create Show ProgressBar
-            postUrl  = App.getInstance().SERVER_URI + "welcome/docarin/?business_id=" + App.getInstance().BusinessId + "&license_plate=" + license_plate+ "&province=" + province+ "&id_card=" + id_card+ "&reason=" + reason+ "&remark=" + remark ;
+            postUrl  = App.getInstance().SERVER_URI + "welcome/docarin/?business_id=" + App.getInstance().BusinessId + "&license_plate=" + license_plate+ "&province=" + province+ "&id_card=" + id_card+ "&reason=" + reason+ "&remark=" + remark+ "&house_no=" + house_no ;
         }
 
         protected String doInBackground(Void... urls)   {
@@ -1653,6 +1602,7 @@ public class MainActivity extends Activity {
                     b += "NO: " + card_number +"\n" +
                             "ทะเบียน:  " + spnProvince.getAdapter().getItem(spnProvince.getSelectedItemPosition()) + " " + edtLicense.getText() +"\n" +
                             "เวลาเข้า:  " + formattedDate + "\n" +
+                            "พื้นที่/บ้านเลขที่:  " + actHouseMember.getText().toString() + "\n" +
                             "วัตถุประสงค์: " + spnWorking.getAdapter().getItem(spnWorking.getSelectedItemPosition()) + "\n" +
                             "หมายเหตุ: " + edtRemark.getText() + " \n\n" +
 
@@ -1730,11 +1680,7 @@ public class MainActivity extends Activity {
             carOutInfo.execute();
 
         }
-
         OkHttpClient client = new OkHttpClient();
-
-
-
     }
 
     /**
@@ -1827,4 +1773,80 @@ public class MainActivity extends Activity {
 
 
     } // .End SaveCarOut
+
+    private class FetchHouseMembersTask extends AsyncTask<Void, Void, String> {
+        private String postUrl;
+        private OkHttpClient client = new OkHttpClient();
+        public String business_id ="";
+        @Override
+        protected void onPreExecute() {
+            // API endpoint
+            postUrl = App.getInstance().SERVER_URI + "welcome/app_gets_house_member_json?business_id=" + business_id;
+        }
+
+        @Override
+        protected String doInBackground(Void... voids) {
+            String result = null;
+            try {
+                Request request = new Request.Builder()
+                        .url(postUrl)
+                        .get()
+                        .build();
+
+                Response response = client.newCall(request).execute();
+                return response.body().string();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            return result;
+        }
+
+        @Override
+        protected void onPostExecute(String result) {
+            if (result != null) {
+                try {
+                    JSONObject jsonObj = new JSONObject(result);
+                    if (jsonObj.getBoolean("success")) {
+                        JSONArray data = jsonObj.getJSONArray("data");
+                        List<String> houseNumbers = new ArrayList<>();
+
+                        for (int i = 0; i < data.length(); i++) {
+                            JSONObject houseMember = data.getJSONObject(i);
+                            houseNumbers.add(houseMember.getString("house_no"));
+                        }
+
+                        ArrayAdapter<String> adapter = new ArrayAdapter<>(MainActivity.this,
+                                android.R.layout.simple_dropdown_item_1line, houseNumbers);
+
+                        AutoCompleteTextView autoCompleteTextView = findViewById(R.id.actHouseMember);
+                        autoCompleteTextView.setAdapter(adapter);
+
+                    } else {
+                        showAlert(getString(R.string.warnning_info), getString(R.string.network_process_err));
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                    showAlert(getString(R.string.warnning_info), getString(R.string.network_process_err));
+
+                }
+            } else {
+                showAlert(getString(R.string.warnning_info), getString(R.string.network_process_err));
+            }
+        }
+
+        private void showAlert(String title, String message) {
+            new AlertDialog.Builder(MainActivity.this)
+                    .setTitle(title)
+                    .setMessage(message)
+                    .setNeutralButton(getString(R.string.close), new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            dialog.dismiss();
+                        }
+                    })
+                    .show();
+        }
+    }
+
 }
